@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Title.unity
     guid: 9d928b36bd2eb42469a37c1593effe7e
   - enabled: 1
+    path: Assets/Scenes/SelectScene.unity
+    guid: f8976e18fde42f047a5f0c1eb714c07f
+  - enabled: 1
     path: Assets/Scenes/Main.unity
     guid: ddeb6aa46e6e2134c9933c6da45eeb0a
   - enabled: 1

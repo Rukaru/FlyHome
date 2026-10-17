@@ -2,22 +2,37 @@ using UnityEngine;
 
 public class PlayerLaucher : MonoBehaviour
 {
+    
+    [SerializeField] float _maxPullDistance = 1f;
+    [SerializeField] float _flyForce = 10f;
     private Rigidbody2D _rb;
     private SpriteRenderer _sprite;
+    private Vector2 _startPos;
+    private bool _isFly;
+
+
+    [SerializeField] GameObject _dotPrefab;
+    [SerializeField] float _dotTimeInterval = .05f;
+    private GameObject[] dotObjs = new GameObject[20];
+
+    private float _currentTime;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _rb = GetComponent<Rigidbody2D>();
+        GetComponent<Rigidbody2D>().isKinematic = true;
         _sprite = GetComponent<SpriteRenderer>();
-
-        //_rb.isKinematic = true;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
+        _rb = GetComponent<Rigidbody2D>();
         
+        _startPos = transform.position;
+        //_rb.isKinematic = true;
+
+        for(int i =0; i < dotObjs.Length; i++)
+        {
+            dotObjs[i] = Instantiate(_dotPrefab);
+            dotObjs[i].transform.parent = transform;
+            dotObjs[i].SetActive(false);
+        }
     }
 
     private void OnMouseDown()
@@ -25,14 +40,57 @@ public class PlayerLaucher : MonoBehaviour
         _sprite.color = Color.red;
     }
 
-    private void OnMouseUp()
-    {
-        _sprite.color = Color.white;
-    }
-
     private void OnMouseDrag()
     {
-        Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        transform.position = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
+        if(_isFly) return;
+
+        Vector2 Position = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        if(Vector2.Distance(_startPos, Position) > _maxPullDistance)
+            Position = (Position - _startPos).normalized * _maxPullDistance + _startPos;
+
+        if(Position.x > _startPos.x)
+        {
+            Position.x = _startPos.x;
+        }
+
+        transform.position = Position;
+        UpdateDotObjects();
+    }
+
+    private void OnMouseUp()
+    {
+        if(_isFly) return;
+
+        _sprite.color = Color.white;
+        var Force = (_startPos - (Vector2)transform.position) * _flyForce;
+        _rb.isKinematic = false;
+        _rb.AddForce(Force, ForceMode2D.Impulse);
+
+        for(int i =0; i < dotObjs.Length; i++)
+            dotObjs[i].SetActive(false);
+
+        _isFly = true;
+    }
+
+    //衝突イベント
+    // private void OnCollisionEnter2D(Collision2D collision)
+    // {
+
+    // }
+
+    private void UpdateDotObjects()
+    {
+        var Force = (_startPos - (Vector2)transform.position) * _flyForce;
+        _currentTime = _dotTimeInterval;
+        for(int i =0; i < dotObjs.Length; i++)
+        {
+            dotObjs[i].SetActive(true);
+            var Position = new Vector2();
+            Position.x = (transform.position.x + Force.x * _currentTime);
+            Position.y = (transform.position.y + Force.y * _currentTime) - (Physics2D.gravity.magnitude * _currentTime * _currentTime) / 2;
+
+            dotObjs[i].transform.position = Position;
+            _currentTime += _dotTimeInterval;
+        }   
     }
 }

@@ -106,8 +106,9 @@ public class PlayerLaucher : MonoBehaviour
             {
                 stoppedTime = 0f;
             }
+
+            yield return null;
         }
-        yield return null;
 
         _isFinished = true;
         GameResultData.RemainingDistance = Mathf.Abs(_homeTarget.position.x - transform.position.x);

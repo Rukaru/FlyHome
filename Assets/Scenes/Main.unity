@@ -937,6 +937,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLaucher
   _maxPullDistance: 1
   _flyForce: 15
+  _stopSpeed: 0.1
+  _stopDuration: 0.5
+  _homeTarget: {fileID: 1201887227}
   _dotPrefab: {fileID: 4134659431557255437, guid: f5146f3d7f6c396498c23476cc12aab4, type: 3}
   _dotTimeInterval: 0.05
 --- !u!1 &664439605

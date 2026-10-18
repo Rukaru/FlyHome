@@ -16,12 +16,14 @@ public class PlayerLaucher : MonoBehaviour
     private GameObject[] dotObjs = new GameObject[20];
 
     private float _currentTime;
+    public bool IsFlying => _isFly;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Time.timeScale = 1f;
         GetComponent<Rigidbody2D>().isKinematic = true;
-        _sprite = GetComponent<SpriteRenderer>();
+        _sprite = GetComponentInChildren<SpriteRenderer>();
         _rb = GetComponent<Rigidbody2D>();
         
         _startPos = transform.position;

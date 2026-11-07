@@ -21,7 +21,7 @@ public class ResultUI : MonoBehaviour
     void Start()
     {
         int distance = Mathf.CeilToInt(GameResultData.RemainingDistance);
-        _distanceText.text = $"飛んで家までの距離は：{distance}m";
+        _distanceText.text = $"家までの距離は：{distance}m";
         if (GameResultData.HasArrived)
         {
             _resultText.text = "判定：帰宅成功!";

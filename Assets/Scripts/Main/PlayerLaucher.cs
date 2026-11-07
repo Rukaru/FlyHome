@@ -16,6 +16,7 @@ public class PlayerLaucher : MonoBehaviour
     private bool _hasCollied;
     private bool _isFinished;
     private bool _hasArrived;
+
     [SerializeField] private float _stopSpeed = 0.1f;
     [SerializeField] private float _stopDuration = 0.5f;
     [SerializeField] private Transform _homeTarget;
@@ -51,7 +52,10 @@ public class PlayerLaucher : MonoBehaviour
     {
         _sprite.color = Color.red;
     }
-
+    
+    /// <summary>
+    /// プレイヤー発射
+    /// </summary>
     private void OnMouseDrag()
     {
         if(_isFly) return;
@@ -117,6 +121,9 @@ public class PlayerLaucher : MonoBehaviour
         SceneManager.LoadScene("Result");
     }
 
+    /// <summary>
+    /// 発射の軌跡
+    /// </summary>
     private void UpdateDotObjects()
     {
         var Force = (_startPos - (Vector2)transform.position) * _flyForce;

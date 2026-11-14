@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using Unity.VisualScripting;
 
 public class SelectManager : MonoBehaviour
 {
@@ -39,6 +40,19 @@ public class SelectManager : MonoBehaviour
 
     public void EndSelect()
     {
+        //選択した番号に応じて帰宅方法保存
+        switch (index)
+        {
+            case 0:
+                GameSetting._selectedMethod = ReturnMethod.Human;
+                break;
+            case 1:
+                GameSetting._selectedMethod = ReturnMethod.Rocket;
+                break;
+            case 2:
+                GameSetting._selectedMethod = ReturnMethod.Dog;
+                break;
+        }
         _fadePanel.SetActive(true);
         _fade.FadeIn();
         StartCoroutine(LoadSceneWait());

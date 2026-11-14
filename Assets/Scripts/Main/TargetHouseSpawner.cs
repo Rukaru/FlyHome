@@ -2,10 +2,6 @@
 using UnityEngine;
 public class TargetHouseSpawner : MonoBehaviour
 {
-
-    private Transform _player;
-    [SerializeField] GameObject _targetHousePrefab;
-
     [Header("人において家までの距離")]
     [SerializeField] float _humanMinDis = 15f;
     [SerializeField] float _humanMaxDis = 37f;
@@ -20,7 +16,9 @@ public class TargetHouseSpawner : MonoBehaviour
     
     [Header("参考")]
     [SerializeField] DistanceManager _distanceManager;
-    [SerializeField] PlayerLaucher _playerLaucher;
+    [SerializeField] PlayerPrefabSpawner _playerPrefabSpawner;
+    [SerializeField] GameObject _targetHousePrefab;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,7 +27,13 @@ public class TargetHouseSpawner : MonoBehaviour
     }
     void SpawnTargetHosue()
     {
-        _player = _playerLaucher.transform;
+        Transform player = _playerPrefabSpawner.SpawnedPlayer;
+        if (player == null)
+        {
+            Debug.LogError("プレイヤーが生成されていません！");
+            return;
+        }
+
         float minDis = 0;
         float maxDis = 0;
 
@@ -51,12 +55,18 @@ public class TargetHouseSpawner : MonoBehaviour
 
         float distance = Random.Range(minDis, maxDis);
 
-        float targetHouseX = _player.position.x + distance;
+        float targetHouseX = player.position.x + distance;
         Vector3 housePos = new Vector3(targetHouseX, 1f, 0f);
 
         GameObject house = Instantiate(_targetHousePrefab, housePos, Quaternion.identity);
 
-       _distanceManager.SetHomeTarget(house.transform);
-        _playerLaucher.SetHomeTarget(house.transform);
+       _distanceManager.SetPlayer(player);
+        _distanceManager.SetHomeTarget(house.transform);
+
+        PlayerLaucher playerLaucher = player.GetComponent<PlayerLaucher>();
+        if(playerLaucher != null)
+        {
+            playerLaucher.SetHomeTarget(house.transform);
+        }
     }
 }

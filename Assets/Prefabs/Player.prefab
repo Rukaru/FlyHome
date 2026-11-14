@@ -42,7 +42,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1618180771839526269}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -69,8 +69,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.101195335, y: 1.3999095}
-  m_Size: {x: 0.7976093, y: 2.9332733}
+  m_Offset: {x: -0.101195335, y: -0.078843236}
+  m_Size: {x: 0.7976093, y: 2.8408515}
   m_Direction: 0
 --- !u!50 &8636315801674536912
 Rigidbody2D:
@@ -115,7 +115,7 @@ MonoBehaviour:
   _flyForce: 15
   _stopSpeed: 0.1
   _stopDuration: 0.5
-  _homeTarget: {fileID: 0}
+  _homeTarget: {fileID: 5031813808549136359, guid: 54bfe66309f7f9a4c8e6a9e53d5fcda0, type: 3}
   _dotPrefab: {fileID: 4134659431557255437, guid: f5146f3d7f6c396498c23476cc12aab4, type: 3}
   _dotTimeInterval: 0.05
 --- !u!1 &3794801816209473719

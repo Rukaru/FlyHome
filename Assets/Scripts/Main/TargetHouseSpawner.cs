@@ -2,8 +2,8 @@
 using UnityEngine;
 public class TargetHouseSpawner : MonoBehaviour
 {
-    [Header("生成するもの")]
-    [SerializeField] Transform _player;
+
+    private Transform _player;
     [SerializeField] GameObject _targetHousePrefab;
 
     [Header("人において家までの距離")]
@@ -18,20 +18,18 @@ public class TargetHouseSpawner : MonoBehaviour
     [SerializeField] float _dogMinDis = 30f;
     [SerializeField] float _dogMaxDis = 150f;
     
+    [Header("参考")]
+    [SerializeField] DistanceManager _distanceManager;
+    [SerializeField] PlayerLaucher _playerLaucher;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         SpawnTargetHosue();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void SpawnTargetHosue()
     {
+        _player = _playerLaucher.transform;
         float minDis = 0;
         float maxDis = 0;
 
@@ -54,6 +52,11 @@ public class TargetHouseSpawner : MonoBehaviour
         float distance = Random.Range(minDis, maxDis);
 
         float targetHouseX = _player.position.x + distance;
-        Vector3 housePos = new Vector3(targetHouseX, _player.position.y, 0f);
+        Vector3 housePos = new Vector3(targetHouseX, 1f, 0f);
+
+        GameObject house = Instantiate(_targetHousePrefab, housePos, Quaternion.identity);
+
+       _distanceManager.SetHomeTarget(house.transform);
+        _playerLaucher.SetHomeTarget(house.transform);
     }
 }

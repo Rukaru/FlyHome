@@ -1,7 +1,8 @@
-using UnityEngine;
 using System.Collections;
 using UnityEditor.VersionControl;
+using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class PlayerLaucher : MonoBehaviour
 {
@@ -143,5 +144,10 @@ public class PlayerLaucher : MonoBehaviour
     public void ArriveHome()
     {
         _hasArrived = true;
+    }
+
+    public void SetHomeTarget(Transform house)
+    {
+        _homeTarget = house;
     }
 }

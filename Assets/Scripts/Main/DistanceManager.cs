@@ -6,7 +6,6 @@ using Unity.VisualScripting;
 public class DistanceManager : MonoBehaviour
 {
     [Header("参考")]
-    [SerializeField] Transform _player;
     [SerializeField] Transform _homeTarget;
     [SerializeField] PlayerLaucher _playerLaucher;
 
@@ -16,12 +15,14 @@ public class DistanceManager : MonoBehaviour
 
     private float _startPos;
     private bool _hasArrived;
+    private Transform _player;
+    private void Awake()
+    {
+        _player = _playerLaucher.transform;
+    }
 
     void Start()
     {
-        //ゲーム開始時の家までの距離保存
-        _startPos = Mathf.Abs(_homeTarget.position.x - _player.position.x);
-
         _distanceSlider.minValue = 0f;
         _distanceSlider.maxValue = 1f;
         _distanceSlider.value = 0f;
@@ -37,11 +38,19 @@ public class DistanceManager : MonoBehaviour
         UpdateDistanceUI();
     }
 
+    public void SetHomeTarget(Transform house)
+    {
+        _homeTarget = house;
+        _startPos = Mathf.Abs(_homeTarget.position.x - _player.position.x);
+        UpdateDistanceUI();
+    }
+
     void UpdateDistanceUI()
     {
+
         //現在の家までの距離
         float remainingDistance = Mathf.Abs(_homeTarget.position.x - _player.position.x);
-
+  
         _distanceText.text = $"家までの距離：{Mathf.CeilToInt(remainingDistance)} m";
 
         //スタートから家まで、どれくらい進んだか
@@ -52,12 +61,5 @@ public class DistanceManager : MonoBehaviour
         }
 
         _distanceSlider.value = Mathf.Clamp01(progress);
-
-        // if (!_hasArrived &&remainingDistance <= _arrivalDistance)
-        // {
-        //     _hasArrived = true;
-        //     Debug.Log("帰宅成功！");
-        //     //あとでリザルト画面などの処理を追加する
-        // }
     }
 }

@@ -14,7 +14,7 @@ public class TitleManager : MonoBehaviour
 
     private IEnumerator LoadSceneWait()
     {
-        yield return new WaitForSeconds(0.7f);
+        yield return new WaitForSeconds(0.1f);
         SceneManager.LoadScene("SelectScene");
     }
 }

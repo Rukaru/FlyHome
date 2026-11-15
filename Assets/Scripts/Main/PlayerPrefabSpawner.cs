@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using Cinemachine;
 
 public class PlayerPrefabSpawner : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class PlayerPrefabSpawner : MonoBehaviour
 
     [SerializeField] Transform _spawnPoint;
     public Transform SpawnedPlayer {get; private set;}
+
+    [SerializeField] private CinemachineVirtualCamera _virtualCamera;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +36,8 @@ public class PlayerPrefabSpawner : MonoBehaviour
         {
             GameObject player = Instantiate(prefab, _spawnPoint.position, Quaternion.identity);
             SpawnedPlayer = player.transform;
+
+            _virtualCamera.Follow = player.transform;
         }
     }
 

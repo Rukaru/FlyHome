@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5031813808549136359}
   - component: {fileID: 353985145275870858}
   - component: {fileID: 6225361065240923379}
-  - component: {fileID: 3850059288062093004}
   m_Layer: 0
   m_Name: TargetHouse
   m_TagString: Untagged
@@ -139,15 +138,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.6252522, y: 3.1393476}
   m_EdgeRadius: 0
---- !u!114 &3850059288062093004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2007111119725533643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aac3e3ba81b022847be9907574bff404, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HomeTarget

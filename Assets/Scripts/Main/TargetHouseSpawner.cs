@@ -63,10 +63,15 @@ public class TargetHouseSpawner : MonoBehaviour
        _distanceManager.SetPlayer(player);
         _distanceManager.SetHomeTarget(house.transform);
 
-        PlayerLaucher playerLaucher = player.GetComponent<PlayerLaucher>();
-        if(playerLaucher != null)
+        FlightResultController resultController = player.GetComponent<FlightResultController>();
+
+        if(resultController != null)
         {
-            playerLaucher.SetHomeTarget(house.transform);
+            resultController.SetHomeTarget(house.transform);
+        }
+        else
+        {
+            Debug.LogError("FlightResultControllerが見つかりません！");
         }
     }
 }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8730337245654857229}
   - component: {fileID: 8636315801674536912}
   - component: {fileID: 6696531412697034905}
+  - component: {fileID: -6843986760570746114}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -42,7 +43,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1618180771839526269}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -118,6 +119,19 @@ MonoBehaviour:
   _homeTarget: {fileID: 5031813808549136359, guid: 54bfe66309f7f9a4c8e6a9e53d5fcda0, type: 3}
   _dotPrefab: {fileID: 4134659431557255437, guid: f5146f3d7f6c396498c23476cc12aab4, type: 3}
   _dotTimeInterval: 0.05
+--- !u!114 &-6843986760570746114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618180771839526269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 595379e6b57d7394c8b4f570986c6493, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlightResultController
+  _homeTarget: {fileID: 5031813808549136359, guid: 54bfe66309f7f9a4c8e6a9e53d5fcda0, type: 3}
 --- !u!1 &3794801816209473719
 GameObject:
   m_ObjectHideFlags: 0

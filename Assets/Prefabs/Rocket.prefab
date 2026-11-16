@@ -140,7 +140,7 @@ MonoBehaviour:
   _maxBoostCount: 3
   _fireScaleIncrease: 0.5
   _startFireScale: {x: 1, y: 1, z: 1}
-  _groundStopSpeed: 20
+  _groundStopSpeed: 30
 --- !u!1 &2710879106300711615
 GameObject:
   m_ObjectHideFlags: 0

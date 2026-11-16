@@ -10,8 +10,6 @@ public class CloudMover : MonoBehaviour
     [SerializeField] private Transform _cloudD;
     [SerializeField] private Transform _cloudE;
 
-
-
     [Header("移動設定")]
     [SerializeField] private float _speed = 0.3f;
     [SerializeField] private float _loopWidth = 8f;

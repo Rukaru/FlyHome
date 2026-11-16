@@ -8,6 +8,8 @@ public class PlayerPrefabSpawner : MonoBehaviour
     [SerializeField] GameObject _humanPrefab;
     [SerializeField] GameObject _rocketPrefab;
     [SerializeField] GameObject _dogPrefab;
+    [Header("ロケットUI")]
+    [SerializeField] private RocketBoostUI _rocketBoostUI;
 
     [SerializeField] Transform _spawnPoint;
     public Transform SpawnedPlayer {get; private set;}
@@ -35,15 +37,24 @@ public class PlayerPrefabSpawner : MonoBehaviour
         if(prefab != null)
         {
             GameObject player = Instantiate(prefab, _spawnPoint.position, Quaternion.identity);
+            if (GameSetting._selectedMethod == ReturnMethod.Rocket)
+            {
+                RocketController rocket =
+                    player.GetComponent<RocketController>();
+
+                if (rocket != null)
+                {
+                    _rocketBoostUI.SetRocket(rocket);
+                }
+                else
+                {
+                    Debug.LogError("RocketControllerが見つかりません！");
+                }
+            }
             SpawnedPlayer = player.transform;
 
             _virtualCamera.Follow = player.transform;
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

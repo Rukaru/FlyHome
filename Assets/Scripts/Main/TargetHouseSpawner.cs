@@ -4,7 +4,7 @@ public class TargetHouseSpawner : MonoBehaviour
 {
     [Header("人において家までの距離")]
     [SerializeField] float _humanMinDis = 15f;
-    [SerializeField] float _humanMaxDis = 37f;
+    [SerializeField] float _humanMaxDis = 35f;
 
     [Header("ロケットにおいて家までの距離")]
     [SerializeField] float _rocketMinDis = 100f;

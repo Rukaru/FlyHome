@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6014420244939095706}
   - component: {fileID: 9140447769629286885}
   - component: {fileID: 4850754940581941963}
+  - component: {fileID: 1286063326751143648}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Player
@@ -29,8 +30,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8287345345740547454}
   - {fileID: 4177672549838937966}
@@ -43,7 +44,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 495331769957542593}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -115,6 +116,31 @@ MonoBehaviour:
   _stopSpeed: 0.1
   _stopDuration: 0.5
   _arriveDistance: 5
+--- !u!114 &1286063326751143648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495331769957542593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9b7e5780963ab4cabe52c14efc0da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketController
+  _fire: {fileID: 2815520712835266231}
+  _rocket: {fileID: 8202814425084016438}
+  _limitHeight: 23
+  _speed: 10
+  _rotateDur: 1.5
+  _targetRot: -90
+  _lauchDelay: 1
+  _rb: {fileID: 9140447769629286885}
+  _boostPower: 15
+  _maxBoostCount: 3
+  _fireScaleIncrease: 0.5
+  _startFireScale: {x: 1, y: 1, z: 1}
+  _groundStopSpeed: 20
 --- !u!1 &2710879106300711615
 GameObject:
   m_ObjectHideFlags: 0
@@ -283,9 +309,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -1283057685
+  m_SortingLayer: 4
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1457973718, guid: c0df6a309665012409e74cb06c0abca2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

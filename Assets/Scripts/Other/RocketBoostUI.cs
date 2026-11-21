@@ -28,6 +28,7 @@ public class RocketBoostUI : MonoBehaviour
         // 加速に成功した場合だけ画像を更新
         if (_rocket.Boost())
         {
+            AudioManager.Instance.BoostSE();
             UpdateBoostIcons();
         }
     }

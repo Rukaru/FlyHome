@@ -54,5 +54,6 @@ public class SelectManager : MonoBehaviour
                 break;
         }
         _fadeManager.StartFade();
+        AudioManager.Instance.ButtonSE();
     }
 }

@@ -8,7 +8,6 @@ public class FadeManager : MonoBehaviour
     [SerializeField] private float _fadeSpeed = 0.005f; // フェード速度
     [SerializeField] private Image _fadeImage;
     private float alpha;
-
     [SerializeField] private GameObject _fadeCanvas;
 
     public static FadeManager Instance;

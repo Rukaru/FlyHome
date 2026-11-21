@@ -12,12 +12,15 @@ public class ResultUI : MonoBehaviour
 
     public void RestartGame()
     {
+        AudioManager.Instance.ButtonSE();
         FadeManager.NextSceneName = "Main";
         _fadeManager.StartFade();
     }
 
     public void BackToMenu()
     {
+        AudioManager.Instance.ButtonSE();
+
         FadeManager.NextSceneName = "Title";
         _fadeManager.StartFade();
         FadeManager.NextSceneName = "SelectScene";

@@ -12,6 +12,7 @@ public class FlightResultController : MonoBehaviour
     [Header("帰宅判定")]
     [SerializeField] private float _arriveDistance = 5f;
 
+    private FadeManager _fadeManager;
     private Rigidbody2D _rb;
     private Transform _homeTarget;
 
@@ -21,6 +22,12 @@ public class FlightResultController : MonoBehaviour
 
     private float _stoppedTime;
     private float _elapsedTime;
+
+    void Start()
+    {
+        _fadeManager = FadeManager.Instance;
+        FadeManager.NextSceneName = "Result";
+    }
 
     private void Awake()
     {
@@ -95,6 +102,6 @@ public class FlightResultController : MonoBehaviour
         Debug.Log($"家までの距離：{distance}m");
         Debug.Log($"帰宅成功：{GameResultData.HasArrived}");
 
-        SceneManager.LoadScene("Result");
+        _fadeManager.StartFade();
     }
 }

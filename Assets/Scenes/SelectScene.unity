@@ -269,132 +269,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 56202304}
   m_CullTransparentMesh: 1
---- !u!1001 &92177276
-PrefabInstance:
+--- !u!1 &405847279
+GameObject:
   m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 405847280}
+  - component: {fileID: 405847281}
+  m_Layer: 0
+  m_Name: SelectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &405847280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405847279}
   serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 410808665}
-    m_Modifications:
-    - target: {fileID: 3546692587118809638, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3989282004906027295, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_Name
-      value: FadePanel
-      objectReference: {fileID: 0}
-    - target: {fileID: 3989282004906027295, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
---- !u!224 &92177277 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5644386224317569919, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-  m_PrefabInstance: {fileID: 92177276}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &92177278 stripped
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &405847281
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3546692587118809638, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-  m_PrefabInstance: {fileID: 92177276}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 92177279}
+  m_GameObject: {fileID: 405847279}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 5d0e7aa672de1fa49bfb35de1ab79ce8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!1 &92177279 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3989282004906027295, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
-  m_PrefabInstance: {fileID: 92177276}
-  m_PrefabAsset: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::SelectManager
+  _fadeCanvas: {fileID: 3846707609288098476, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
+  _fadeManager: {fileID: 1456553271747581495, guid: de17676dd43960441b1fb5da3b5d1245, type: 3}
+  _selectImage:
+  - {fileID: 1646631919}
+  - {fileID: 35408423}
+  - {fileID: 56202304}
 --- !u!1 &410808661
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,7 +421,6 @@ RectTransform:
   - {fileID: 757730647}
   - {fileID: 1074802850}
   - {fileID: 1841553633}
-  - {fileID: 92177277}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -969,7 +892,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2064452532}
+      - m_Target: {fileID: 405847281}
         m_TargetAssemblyTypeName: SelectManager, Assembly-CSharp
         m_MethodName: SelectRight
         m_Mode: 1
@@ -1101,7 +1024,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2064452532}
+      - m_Target: {fileID: 405847281}
         m_TargetAssemblyTypeName: SelectManager, Assembly-CSharp
         m_MethodName: SelectLeft
         m_Mode: 1
@@ -1674,7 +1597,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2064452532}
+      - m_Target: {fileID: 405847281}
         m_TargetAssemblyTypeName: SelectManager, Assembly-CSharp
         m_MethodName: EndSelect
         m_Mode: 1
@@ -1724,71 +1647,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1841553632}
   m_CullTransparentMesh: 1
---- !u!1 &2064452530
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2064452531}
-  - component: {fileID: 2064452532}
-  - component: {fileID: 2064452533}
-  m_Layer: 0
-  m_Name: SelectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2064452531
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064452530}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2064452532
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064452530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d0e7aa672de1fa49bfb35de1ab79ce8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectManager
-  _fade: {fileID: 2064452533}
-  _fadePanel: {fileID: 92177279}
-  _selectImage:
-  - {fileID: 1646631919}
-  - {fileID: 35408423}
-  - {fileID: 56202304}
---- !u!114 &2064452533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064452530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5af2354164e23dc469f3b5bfc7384ec0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Fade
-  _fadeSpeed: 0.005
-  _fadeImage: {fileID: 92177278}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1798,4 +1656,4 @@ SceneRoots:
   - {fileID: 1807174756}
   - {fileID: 410808665}
   - {fileID: 498133425}
-  - {fileID: 2064452531}
+  - {fileID: 405847280}

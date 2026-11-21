@@ -8,18 +8,24 @@ public class ResultUI : MonoBehaviour
     [SerializeField] private TMP_Text _distanceText;
     [SerializeField] private TMP_Text _resultText;
     [SerializeField] private TMP_Text _commentText;
+    private FadeManager _fadeManager;
+
     public void RestartGame()
     {
-        SceneManager.LoadScene("Main");
+        FadeManager.NextSceneName = "Main";
+        _fadeManager.StartFade();
     }
 
     public void BackToMenu()
     {
-        SceneManager.LoadScene("Title");
+        FadeManager.NextSceneName = "Title";
+        _fadeManager.StartFade();
+        FadeManager.NextSceneName = "SelectScene";
     }
 
     void Start()
     {
+        _fadeManager = FadeManager.Instance;
         int distance = Mathf.CeilToInt(GameResultData.RemainingDistance);
         _distanceText.text = $"家までの距離は：{distance}m";
         if (GameResultData.HasArrived)

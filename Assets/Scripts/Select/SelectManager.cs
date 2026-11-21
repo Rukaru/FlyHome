@@ -5,16 +5,15 @@ using Unity.VisualScripting;
 
 public class SelectManager : MonoBehaviour
 {
-    [SerializeField] private Fade _fade;
-    [SerializeField] private GameObject _fadePanel;
+    private FadeManager _fadeManager;
     [SerializeField] private GameObject[] _selectImage;
     public static int index = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _fadeManager = FadeManager.Instance;
+        FadeManager.NextSceneName = "Main";
         index = 0;
-        _fade.FadeOut();
-        StartCoroutine(PanelOff());
     }
 
     public void SelectLeft()
@@ -54,20 +53,6 @@ public class SelectManager : MonoBehaviour
                 GameSetting._selectedMethod = ReturnMethod.Dog;
                 break;
         }
-        _fadePanel.SetActive(true);
-        _fade.FadeIn();
-        StartCoroutine(LoadSceneWait());
-    }
-
-    private IEnumerator LoadSceneWait()
-    {
-        yield return new WaitForSeconds(0.3f);
-        SceneManager.LoadScene("Main");
-    }
-
-    private IEnumerator PanelOff()
-    {
-        yield return new WaitForSeconds(0.7f);
-        _fadePanel.SetActive(false);
+        _fadeManager.StartFade();
     }
 }

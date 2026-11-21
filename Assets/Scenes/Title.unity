@@ -1318,7 +1318,7 @@ MonoBehaviour:
   _cloudD: {fileID: 679222448}
   _cloudE: {fileID: 142377705}
   _speed: 0.3
-  _loopWidth: 8
+  _loopWidth: 10
 --- !u!1 &1912353575
 GameObject:
   m_ObjectHideFlags: 0

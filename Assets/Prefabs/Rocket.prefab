@@ -44,7 +44,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 495331769957542593}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -115,7 +115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlightResultController
   _stopSpeed: 0.1
   _stopDuration: 0.5
-  _arriveDistance: 5
+  _arriveDistance: 10
 --- !u!114 &1286063326751143648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,17 +130,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RocketController
   _fire: {fileID: 2815520712835266231}
   _rocket: {fileID: 8202814425084016438}
-  _limitHeight: 23
+  _limitHeight: 17
   _speed: 10
   _rotateDur: 1.5
   _targetRot: -90
   _lauchDelay: 1
   _rb: {fileID: 9140447769629286885}
-  _boostPower: 15
+  _boostPower: 20
   _maxBoostCount: 3
   _fireScaleIncrease: 0.5
   _startFireScale: {x: 1, y: 1, z: 1}
-  _groundStopSpeed: 30
+  _groundStopSpeed: 40
 --- !u!1 &2710879106300711615
 GameObject:
   m_ObjectHideFlags: 0

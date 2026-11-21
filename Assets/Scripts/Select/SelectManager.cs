@@ -12,6 +12,7 @@ public class SelectManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        index = 0;
         _fade.FadeOut();
         StartCoroutine(PanelOff());
     }

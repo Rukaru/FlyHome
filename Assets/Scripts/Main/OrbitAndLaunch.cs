@@ -16,6 +16,10 @@ public class OrbitAndLaunch : MonoBehaviour
     [SerializeField] private float maxAngularSpeed = 3f;
     [SerializeField] private float radius = 4f;
 
+    [Header("着地・停止")]
+    [SerializeField] private float _groundStopSpeed = 15f;
+    private bool hasLanded = false;
+
     private Rigidbody2D rb;
     private Camera mainCamera;
 
@@ -38,7 +42,7 @@ public class OrbitAndLaunch : MonoBehaviour
 
     void Update()
     {
-        if (hasLaunched) return;
+        if (!hasLanded) return;
 
         if (Mouse.current == null) return;
 
@@ -59,6 +63,19 @@ public class OrbitAndLaunch : MonoBehaviour
                 Launch();
             }
         }
+    }
+
+    private void FixedUpdate()
+    {
+        if (!hasLanded) return;
+        Vector2 velocity = rb.linearVelocity;
+        // X方向の速度を徐々に0へ近づける
+        velocity.x = Mathf.MoveTowards(velocity.x,
+                                        0f,
+                                        _groundStopSpeed * Time.fixedDeltaTime);
+
+        // 速度を反映
+        rb.linearVelocity = velocity;
     }
 
     void TryStartDrag()
@@ -125,6 +142,9 @@ public class OrbitAndLaunch : MonoBehaviour
             ) * radius;
 
         rb.position = newPosition;
+
+        // 共通の終了判定を開始
+        GetComponent<FlightResultController>().BeginFlight();
     }
 
     void Launch()
@@ -154,6 +174,7 @@ public class OrbitAndLaunch : MonoBehaviour
         {
             connector.HideLine();
         }
+
     }
 
     float GetObjectAngle()
@@ -193,5 +214,21 @@ public class OrbitAndLaunch : MonoBehaviour
             direction.y,
             direction.x
         ) * Mathf.Rad2Deg;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (hasLanded) return;
+
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                if (contact.normal.y > .5f)
+                {
+                    hasLanded = true;
+                }
+            }
+        }
     }
 }

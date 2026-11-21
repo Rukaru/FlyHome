@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 public class TargetHouseSpawner : MonoBehaviour
 {
@@ -60,10 +61,15 @@ public class TargetHouseSpawner : MonoBehaviour
 
         GameObject house = Instantiate(_targetHousePrefab, housePos, Quaternion.identity);
 
-       _distanceManager.SetPlayer(player);
-        _distanceManager.SetHomeTarget(house.transform);
 
-        FlightResultController resultController = player.GetComponent<FlightResultController>();
+        FlightResultController resultController = player.GetComponentInChildren<FlightResultController>();
+        Transform actualPlayer = player.transform;
+        if (actualPlayer != null) 
+        {
+            actualPlayer = resultController.transform;
+        }
+        _distanceManager.SetPlayer(actualPlayer);
+        _distanceManager.SetHomeTarget(house.transform);
 
         if(resultController != null)
         {

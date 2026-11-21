@@ -11,10 +11,9 @@ GameObject:
   - component: {fileID: 5148787799675789005}
   - component: {fileID: 3402153383152595127}
   - component: {fileID: 6376374114237495178}
-  - component: {fileID: 3543746344696821177}
   m_Layer: 0
   m_Name: Dog
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -110,21 +109,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &3543746344696821177
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4852800122462661287}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 595379e6b57d7394c8b4f570986c6493, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlightResultController
-  _stopSpeed: 0.1
-  _stopDuration: 0.5
-  _arriveDistance: 5
 --- !u!1 &6574116957686394589
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,7 +168,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 6f114467fc357f849840bbdc8f7c2dd0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -205,7 +189,7 @@ LineRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1283057685
   m_SortingLayer: 4
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
@@ -230,8 +214,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 1}
+      key0: {r: 1, g: 0.6478336, b: 0, a: 1}
+      key1: {r: 1, g: 0.533431, b: 0.059748232, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -255,13 +239,13 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: -1
+      m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
     numCapVertices: 0
     alignment: 0
-    textureMode: 0
+    textureMode: 1
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0
@@ -386,9 +370,10 @@ GameObject:
   - component: {fileID: 6163725825043344837}
   - component: {fileID: 2926236705502011589}
   - component: {fileID: 9124573091283651510}
+  - component: {fileID: 140804406886310921}
   m_Layer: 6
   m_Name: PlayeIdle_0
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -545,6 +530,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OrbitAndLaunch
   centerObject: {fileID: 5148787799675789005}
   connector: {fileID: 4227431611073785845}
-  launchPower: 1.5
-  maxAngularSpeed: 3
-  radius: 4
+  launchPower: 2
+  maxAngularSpeed: 5
+  radius: 5
+  _groundStopSpeed: 5
+--- !u!114 &140804406886310921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800633578171925502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 595379e6b57d7394c8b4f570986c6493, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlightResultController
+  _stopSpeed: 0.5
+  _stopDuration: 1
+  _arriveDistance: 5

@@ -8,6 +8,8 @@ public class ObjectConnector : MonoBehaviour
     [SerializeField] private Transform objectB;
 
     private LineRenderer lineRenderer;
+    private Color color;
+
 
     void Start()
     {
@@ -19,6 +21,8 @@ public class ObjectConnector : MonoBehaviour
         // 線の太さ
         lineRenderer.startWidth = 0.05f;
         lineRenderer.endWidth = 0.05f;
+
+        lineRenderer.SetColors(Color.brown, Color.brown);
     }
 
     void LateUpdate()

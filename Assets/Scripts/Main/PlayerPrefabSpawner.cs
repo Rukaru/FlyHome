@@ -15,6 +15,7 @@ public class PlayerPrefabSpawner : MonoBehaviour
     public Transform SpawnedPlayer {get; private set;}
 
     [SerializeField] private CinemachineVirtualCamera _virtualCamera;
+    //[SerializeField] GameObject _playerImage;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -53,7 +54,11 @@ public class PlayerPrefabSpawner : MonoBehaviour
             }
             SpawnedPlayer = player.transform;
 
-            _virtualCamera.Follow = player.transform;
+
+            FlightResultController flightResult = player.GetComponentInChildren<FlightResultController>();
+            if (flightResult != null)
+            _virtualCamera.Follow = flightResult.transform;
+            
         }
     }
 

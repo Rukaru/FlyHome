@@ -530,7 +530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OrbitAndLaunch
   centerObject: {fileID: 5148787799675789005}
   connector: {fileID: 4227431611073785845}
-  launchPower: 2
+  launchPower: 1
   maxAngularSpeed: 5
   radius: 5
   _groundStopSpeed: 5

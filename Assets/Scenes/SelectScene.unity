@@ -313,8 +313,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d0e7aa672de1fa49bfb35de1ab79ce8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectManager
-  _fadeCanvas: {fileID: 3846707609288098476, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
-  _fadeManager: {fileID: 1456553271747581495, guid: de17676dd43960441b1fb5da3b5d1245, type: 3}
   _selectImage:
   - {fileID: 1646631919}
   - {fileID: 35408423}
@@ -367,10 +365,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3

@@ -1895,6 +1895,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 638049271}
     - target: {fileID: 4441436009916423209, guid: de17676dd43960441b1fb5da3b5d1245, type: 3}
+      propertyPath: _fadeSpeed
+      value: 0.007
+      objectReference: {fileID: 0}
+    - target: {fileID: 4441436009916423209, guid: de17676dd43960441b1fb5da3b5d1245, type: 3}
       propertyPath: _fadeCanvas
       value: 
       objectReference: {fileID: 1915973103}
@@ -1916,9 +1920,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2624764066228576217, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3846707609288098476, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
       propertyPath: m_Name
       value: FadeCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 3846707609288098476, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5581906744274267196, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6480291638107578537, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target

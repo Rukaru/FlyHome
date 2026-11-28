@@ -24,7 +24,8 @@ public class FadeManager : MonoBehaviour
     void Start()
     {
         NextSceneName = "SelectScene";
-        alpha = _fadeImage.color.a;
+        alpha = 0f;
+        _fadeImage.color = new Color(0f, 0f, 0f, alpha);
     }
 
     public void FadeIn()
@@ -42,7 +43,7 @@ public class FadeManager : MonoBehaviour
         while (!Mathf.Approximately(alpha, targetAlpha))
         {
             alpha = Mathf.MoveTowards(alpha, targetAlpha, _fadeSpeed);
-            _fadeImage.color = new Color(_fadeImage.color.r, _fadeImage.color.g, _fadeImage.color.b, alpha);
+            _fadeImage.color = new Color(0f, 0f, 0f, alpha);
             yield return null;
         }
     }

@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81261259a152f74984d71d901c72714, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  _fadeSpeed: 0.005
+  _fadeSpeed: 0.007
   _fadeImage: {fileID: 3546692587118809638, guid: c638a3360a8d3c34ca40b78fd50e4bfe, type: 3}
   _fadeCanvas: {fileID: 3846707609288098476, guid: 7532d1a127e90344f99c15f67d5df29f, type: 3}
-  _fadeManager: {fileID: 1456553271747581495}
